@@ -27,12 +27,16 @@ from_email = "midaure@gmail.com"
 smtp_server = "smtp.gmail.com"
 smtp_port = 587
 smtp_username = "midlaure@gmail.com"
-smtp_password = r"bksb vqmz dcqb mseb"
+smtp_password = os.environ.get("SUITE2P_SMTP_PASSWORD")
 def send_notification(subject, message, to_email=to_email, from_email=from_email, 
                       smtp_server=smtp_server, smtp_port=smtp_port, smtp_username=smtp_username, smtp_password=smtp_password):
     """
     Sends an email using the provided SMTP server settings.
     """
+    if not smtp_password:
+        print("Email notification skipped: SUITE2P_SMTP_PASSWORD is not set.")
+        return
+
     msg = MIMEText(message)
     msg['Subject'] = subject
     msg['From'] = from_email
